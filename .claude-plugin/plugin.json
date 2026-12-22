@@ -1,8 +1,8 @@
 {
   "name": "justad",
   "displayName": "JustAd",
-  "description": "Run Meta, TikTok, Google Ads and Snapchat campaigns, landing-page lead capture on just.page, and scheduled ad reports and alerts on WhatsApp or email from Claude, through your Just.ad account.",
-  "version": "1.0.0",
+  "description": "Give Claude the brain of a super marketer. JustAd, the AI Marketing OS, lets Claude plan, launch, diagnose and optimize your Meta, TikTok, Google Ads and Snapchat campaigns, build lead-capture landing pages, and send you reports and alerts on WhatsApp, all from one chat.",
+  "version": "1.0.1",
   "author": {
     "name": "JustAd",
     "url": "https://just.ad"
