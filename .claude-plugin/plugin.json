@@ -8,6 +8,7 @@
     "url": "https://just.ad"
   },
   "homepage": "https://just.ad",
+  "privacyPolicyUrl": "https://just.ad/privacy.html",
   "license": "MIT",
   "keywords": ["advertising", "meta-ads", "tiktok-ads", "google-ads", "snapchat-ads", "lead-generation", "whatsapp", "reporting"]
 }
