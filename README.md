@@ -26,17 +26,40 @@ With JustAd, Claude works the way an experienced media buyer does:
 - **Reports and alerts on WhatsApp:** schedule daily, weekly or monthly AI reports and alerts, such as a morning spend brief or a warning when your cost per lead jumps, sent to WhatsApp or email.
 - **Every brand, one workspace:** agencies can switch between client advertisers from the chat.
 
+## Marketing strategy, not just ad buttons
+
+The plugin also gives Claude the playbooks a senior marketer uses before and around a campaign:
+
+- **Market research and sizing:** search demand by theme and country, social audience sizes, competition and the best entry angle.
+- **Keyword planning:** ideas, volumes and CPC ranges, intent classification, tight ad group themes, match types, negative lists and a budget check, then a paused campaign built from the plan.
+- **Competitor research:** the keyword themes competitors target, their offers and positioning, and the gaps you can own.
+- **Audience and persona research:** who actually converts in your data, persona profiles, and how to target each one on every platform.
+- **Media plans and budget allocation:** a split by platform and funnel stage, forecasts from your own history, and the rules for moving budget.
+- **Creative strategy and copywriting:** angle matrices, hooks, scripts and briefs, platform-ready copy, and native Arabic and English versions for MENA markets.
+- **Audits:** full account audits with a scorecard and fix list, plus landing page and conversion audits.
+- **Testing and scaling:** a prioritized testing roadmap, and safe rules for scaling winners with WhatsApp guardrail alerts.
+- **Seasonal calendars:** Ramadan, Eid, White Friday, 11.11, national days and other moments, timed with real search-demand peaks.
+- **Client-ready reports:** executive summaries for agencies and managers, delivered monthly by email if you like.
+
+Claude backs every recommendation with numbers from your accounts and JustAd's research tools, and clearly marks anything that's an estimate.
+
 Some parts of the Just.ad platform are only in the Just.ad app. These include first-party tracking and attribution (real ROAS, deduplicated across platforms), the Command Center dashboard, publishing pages to `just.page`, Guard and Just.credit. When you need one of them, Claude does what it can in the chat and tells you where to go in the app.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
+| `/justad:connect` | Sign in to JustAd and choose the advertiser to work with |
 | `/justad:weekly-report` | Cross-platform performance review with recommended actions |
-| `/justad:whatsapp-alert` | Schedule a recurring report or alert to WhatsApp or email |
+| `/justad:account-audit` | Full audit of every connected account: wasted spend, tracking gaps, a scorecard and a prioritized fix list |
+| `/justad:market-research` | Demand, audience size and competition for a product in a market, with an entry plan |
+| `/justad:keyword-plan` | Google Ads keyword plan with intent, themes, match types, negatives and a budget check |
+| `/justad:media-plan` | Budget allocation and forecast across platforms, with phases and KPIs |
+| `/justad:creative-brief` | Winning-ad analysis, new angles, scripts and ready-to-use ad copy per platform |
 | `/justad:lead-campaign` | Plan and build a lead generation campaign with a form, landing page and paused ads |
+| `/justad:whatsapp-alert` | Schedule a recurring report or alert to WhatsApp or email |
 
-You can also just ask in plain language, for example "How did my ads do last week?" or "WhatsApp me yesterday's spend every morning at 8".
+You can also just ask in plain language, for example "How did my ads do last week?", "Is there demand for meal prep delivery in Riyadh?", "Plan how to spend $10,000 next month" or "WhatsApp me yesterday's spend every morning at 8".
 
 ## Requirements
 
@@ -45,9 +68,15 @@ You can also just ask in plain language, for example "How did my ads do last wee
 
 ## Setup
 
+JustAd requires you to sign in once after installing. Until you do, Claude can't see your JustAd tools.
+
 1. Install the plugin.
-2. When Claude asks you to connect JustAd (in Claude Code: `/mcp` → **justad** → **Authenticate**), a browser window opens.
-3. Sign in with your Just.ad phone number or email and password, enter the 6-digit verification code, and choose the advertiser to work with.
+2. Sign in to JustAd:
+   - **Claude Code:** run `/mcp`, select **justad**, then choose **Authenticate**.
+   - **Claude.ai or Claude Desktop:** open **Settings → Connectors**, find **JustAd**, and click **Connect**.
+
+   You can also run `/justad:connect` or ask Claude about your ads, and Claude will walk you through it.
+3. In the browser window that opens, sign in with your Just.ad phone number or email and password, enter the 6-digit verification code, and choose the advertiser to work with.
 
 No API keys are needed and the plugin stores no credentials on your machine. You can disconnect at any time from your client's connector or MCP settings.
 

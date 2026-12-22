@@ -7,6 +7,8 @@ Build a lead generation campaign end to end, following the "Launch a lead genera
 
 Offer: $ARGUMENTS
 
+First make sure the user is signed in to JustAd. If `justad_list_advertisers` isn't in your tool list, follow "Connect" in the justad skill and wait for the user to sign in before continuing.
+
 1. Call `justad_list_advertisers` and confirm the advertiser.
 2. Ask for anything missing: the offer, target audience, markets, platforms, daily budget, timeline, and the fields the form should collect.
 3. Create the form with `jusform-create-form` and write a single self-contained, mobile-first landing page that posts leads to the form's endpoint with UTM values from the page URL. Give the user the HTML and tell them to publish it to `just.page` from the Just.ad app, then ask for the published URL.
