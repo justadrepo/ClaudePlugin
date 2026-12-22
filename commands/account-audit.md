@@ -3,11 +3,11 @@ description: Audit every connected ad account for wasted spend, tracking gaps an
 argument-hint: "[period, e.g. last 30 days] [platforms]"
 ---
 
-Run a full account audit following the "Full account audit" playbook in the justad skill.
+Run a full account audit following the "Full account audit" playbook in the justad-strategy skill.
 
 Scope: $ARGUMENTS (if empty, use the last 30 days on every connected platform).
 
-First make sure the user is signed in to JustAd. If `justad_list_advertisers` isn't in your tool list, follow "Connect" in the justad skill and wait for the user to sign in before continuing.
+First make sure the user is signed in to JustAd. If `justad_list_advertisers` isn't in your tool list, follow the justad-connect skill and wait for the user to sign in before continuing.
 
 1. Call `justad_list_advertisers` and state which advertiser and agency you are auditing.
 2. Pull performance and structure from every connected platform, and note any that aren't connected.

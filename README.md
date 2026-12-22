@@ -82,7 +82,7 @@ No API keys are needed and the plugin stores no credentials on your machine. You
 
 ## How it works and what data it sends
 
-This plugin contains no code that runs on your machine. It adds one remote MCP server and a skill and commands that tell Claude how to use it.
+This plugin contains no code that runs on your machine. It adds one remote MCP server, plus skills and commands that tell Claude how to use it: `justad` (the tools and campaign playbooks), `justad-strategy` (marketing strategy playbooks) and `justad-connect` (sign-in help).
 
 - **MCP server:** `https://mcp.just.ad/mcp`, operated by JustAd. Claude sends your tool requests (for example "get campaign insights" or "create ad set") to this server.
 - **Sign-in:** OAuth 2.1. You sign in on JustAd's own pages, backed by the Just Identity service at `id.justad.ai`. Claude receives an access token for the advertiser you chose, never your password.

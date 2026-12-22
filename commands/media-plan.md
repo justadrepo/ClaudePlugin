@@ -3,11 +3,11 @@ description: Turn a budget and goal into a cross-platform media plan with alloca
 argument-hint: "[budget] [period] [goal]"
 ---
 
-Build a media plan following the "Media plan and budget allocation" playbook in the justad skill.
+Build a media plan following the "Media plan and budget allocation" playbook in the justad-strategy skill.
 
 Brief: $ARGUMENTS
 
-First make sure the user is signed in to JustAd. If `justad_list_advertisers` isn't in your tool list, follow "Connect" in the justad skill and wait for the user to sign in before continuing.
+First make sure the user is signed in to JustAd. If `justad_list_advertisers` isn't in your tool list, follow the justad-connect skill and wait for the user to sign in before continuing.
 
 1. Call `justad_list_advertisers` and confirm the advertiser.
 2. Ask for anything missing: total budget and period, goal, target CPA or ROAS (or margin and average order value so you can work them out), markets, and any must-have platforms.

@@ -3,11 +3,11 @@ description: Analyze winning ads and write new creative angles, briefs, scripts 
 argument-hint: "[product or campaign] [platforms] [languages]"
 ---
 
-Write creative briefs and ad copy following the "Creative strategy, briefs and copywriting" playbook in the justad skill.
+Write creative briefs and ad copy following the "Creative strategy, briefs and copywriting" playbook in the justad-strategy skill.
 
 Brief: $ARGUMENTS
 
-First make sure the user is signed in to JustAd. If `justad_list_advertisers` isn't in your tool list, follow "Connect" in the justad skill and wait for the user to sign in before continuing.
+First make sure the user is signed in to JustAd. If `justad_list_advertisers` isn't in your tool list, follow the justad-connect skill and wait for the user to sign in before continuing.
 
 1. Call `justad_list_advertisers` and confirm the advertiser.
 2. Ask for anything missing: product or offer, audience, platforms, languages (offer Arabic and English in MENA markets), and brand tone.

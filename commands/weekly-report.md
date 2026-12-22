@@ -7,7 +7,7 @@ Run the JustAd cross-platform performance review for the selected advertiser, fo
 
 Date range: $ARGUMENTS (if empty, use the last 7 days compared with the previous 7 days).
 
-First make sure the user is signed in to JustAd. If `justad_list_advertisers` isn't in your tool list, follow "Connect" in the justad skill and wait for the user to sign in before continuing.
+First make sure the user is signed in to JustAd. If `justad_list_advertisers` isn't in your tool list, follow the justad-connect skill and wait for the user to sign in before continuing.
 
 1. Call `justad_list_advertisers` and state which advertiser and agency you are reporting on.
 2. Pull spend, impressions, clicks, results, cost per result and ROAS (where available) from every connected platform (Meta, TikTok, Google Ads, Snapchat) for the same date range and the comparison period. Note any platform that isn't connected.

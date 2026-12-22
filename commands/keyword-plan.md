@@ -3,11 +3,11 @@ description: Build a Google Ads keyword plan with intent, themes, match types, n
 argument-hint: "[product, website URL or seed keywords] [market]"
 ---
 
-Build a keyword plan following the "Keyword planning" playbook in the justad skill.
+Build a keyword plan following the "Keyword planning" playbook in the justad-strategy skill.
 
 Input: $ARGUMENTS
 
-First make sure the user is signed in to JustAd. If `justad_list_advertisers` isn't in your tool list, follow "Connect" in the justad skill and wait for the user to sign in before continuing.
+First make sure the user is signed in to JustAd. If `justad_list_advertisers` isn't in your tool list, follow the justad-connect skill and wait for the user to sign in before continuing.
 
 1. Call `justad_list_advertisers` and confirm the advertiser and Google Ads customer.
 2. Ask for anything missing: seed terms or website URL, competitor URLs, countries, languages and the daily budget.

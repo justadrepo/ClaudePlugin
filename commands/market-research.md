@@ -3,11 +3,11 @@ description: Research demand, audience size and competition for a product in a m
 argument-hint: "[product or service] in [countries or cities]"
 ---
 
-Run market research following the "Market research and sizing" playbook in the justad skill.
+Run market research following the "Market research and sizing" playbook in the justad-strategy skill.
 
 Brief: $ARGUMENTS
 
-First make sure the user is signed in to JustAd. If `justad_list_advertisers` isn't in your tool list, follow "Connect" in the justad skill and wait for the user to sign in before continuing.
+First make sure the user is signed in to JustAd. If `justad_list_advertisers` isn't in your tool list, follow the justad-connect skill and wait for the user to sign in before continuing.
 
 1. Call `justad_list_advertisers` and confirm the advertiser.
 2. Ask for anything missing: product or service, target countries and cities, languages, customer type, price point, and any competitor names or URLs.

@@ -7,7 +7,7 @@ Set up a scheduled JustAd task that delivers an ad report or alert to WhatsApp, 
 
 Request: $ARGUMENTS
 
-First make sure the user is signed in to JustAd. If `justad_list_advertisers` isn't in your tool list, follow "Connect" in the justad skill and wait for the user to sign in before continuing.
+First make sure the user is signed in to JustAd. If `justad_list_advertisers` isn't in your tool list, follow the justad-connect skill and wait for the user to sign in before continuing.
 
 1. Call `justad_list_advertisers` and confirm the advertiser the task is for.
 2. If the request is empty or missing details, ask for: what to report or watch for, frequency (daily, weekly with the day, or monthly), time, timezone (IANA, for example `Asia/Dubai`), and the WhatsApp number(s) with country code (or email addresses if they prefer email).
