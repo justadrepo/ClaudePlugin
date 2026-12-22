@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "justad": {
+      "type": "http",
+      "url": "https://mcp.just.ad/mcp"
+    }
+  }
+}
