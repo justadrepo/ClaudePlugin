@@ -1,6 +1,6 @@
 ---
 name: justad
-description: Use the JustAd tools (the justad MCP server) to manage Meta (Facebook/Instagram), TikTok, Google Ads and Snapchat ad accounts, JustAd Forms lead capture for landing pages hosted on just.page, and scheduled AI reports and alerts delivered to WhatsApp or email, and to explain how they fit with the rest of Just.ad (Lead Center, Tracking, Guard, dashboards). Use when the user asks what JustAd can do, asks about ad campaigns, performance, spend, ROAS, creatives, audiences, keywords or pixels, wants to create, edit, pause or launch ads, build a landing page or lead form, check their leads, or get recurring reports or alerts on WhatsApp.
+description: Use the JustAd tools (the justad MCP server) to manage Meta (Facebook/Instagram), TikTok, Google Ads and Snapchat ad accounts, JustAd Forms lead capture for landing pages hosted on just.page, and scheduled AI reports and alerts delivered to WhatsApp or email (written by Anthropic's Claude on Amazon Bedrock, run by JustAd), and to explain how they fit with the rest of Just.ad (Lead Center, Tracking, Guard, dashboards). Use when the user asks what JustAd can do, asks about ad campaigns, performance, spend, ROAS, creatives, audiences, keywords or pixels, wants to create, edit, pause or launch ads, build a landing page or lead form, check their leads, or get recurring reports or alerts on WhatsApp.
 ---
 
 # JustAd

@@ -1,5 +1,5 @@
 ---
-description: Schedule a recurring JustAd report or alert delivered to WhatsApp (or email)
+description: Schedule a recurring JustAd report or alert delivered to WhatsApp (or email). JustAd writes each report with Anthropic's Claude on Amazon Bedrock (AWS).
 argument-hint: "[what to send and when, e.g. daily 8am spend and leads]"
 ---
 
