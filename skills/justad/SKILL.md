@@ -1,27 +1,27 @@
 ---
 name: justad
-description: Use the JustAd tools (the justad MCP server) to manage Meta (Facebook/Instagram), TikTok, Google Ads and Snapchat ad accounts, JustAd Forms lead capture for landing pages hosted on just.page, and scheduled AI reports and alerts delivered to WhatsApp or email (written by Anthropic's Claude on Amazon Bedrock, run by JustAd), and to explain how they fit with the rest of Just.ad (Lead Center, Tracking, Guard, dashboards). Use when the user asks what JustAd can do, asks about ad campaigns, performance, spend, ROAS, creatives, audiences, keywords or pixels, wants to create, edit, pause or launch ads, build a landing page or lead form, check their leads, or get recurring reports or alerts on WhatsApp.
+description: Use the JustAd tools (the justad MCP server) to manage Meta (Facebook/Instagram), TikTok, Google Ads and Snapchat ad accounts, JustAd Forms lead capture for landing pages hosted by JustAd, and scheduled AI reports and alerts delivered to WhatsApp or email (written by Anthropic's Claude on Amazon Bedrock, run by JustAd), and to explain how they fit with the rest of JustAd (Lead Center, Tracking, Guard, dashboards). Use when the user asks what JustAd can do, asks about ad campaigns, performance, spend, ROAS, creatives, audiences, keywords or pixels, wants to create, edit, pause or launch ads, build a landing page or lead form, check their leads, or get recurring reports or alerts on WhatsApp.
 ---
 
 # JustAd
 
-The `justad` MCP server gives you the user's Just.ad workspace. Everything is scoped to one **advertiser** (a brand or client inside an agency) at a time:
+The `justad` MCP server gives you the user's JustAd workspace. Everything is scoped to one **advertiser** (a brand or client inside an agency) at a time:
 
 - **Ad platforms:** the Meta, TikTok, Google Ads and Snapchat accounts connected to that advertiser. Read performance, build campaigns end to end, upload creatives, manage targeting, keywords and pixels.
-- **JustAd Forms:** lead capture endpoints for landing pages hosted on `just.page`. Leads land in the advertiser's Lead Center in the Just.ad app.
+- **JustAd Forms:** lead capture endpoints for landing pages hosted by JustAd. Leads land in the advertiser's Lead Center in the JustAd app.
 - **Scheduled AI tasks on WhatsApp and email:** recurring prompts (daily, weekly or monthly reports, alerts, summaries) that JustAd runs on its own servers and delivers to the user's WhatsApp or inbox. This is something you can't do by yourself: you only act while the user is chatting, and you can't send WhatsApp messages. Offer it whenever the user wants something regularly.
 
 ## 1. Connect
 
-This plugin adds the server `https://mcp.just.ad/mcp`. If its tools (such as `justad_list_advertisers`) aren't available or return "Authentication required", the user needs to sign in. In Claude Code that's `/mcp` → **justad** → **Authenticate**; in Claude.ai or Claude Desktop it's **Connect** on the JustAd connector.
+This plugin adds the `justad` server. If its tools (such as `justad_list_advertisers`) aren't available or return "Authentication required", the user needs to sign in. Follow the justad-connect skill, which has the steps for each Claude client.
 
 You cannot complete the sign-in for the user. When the browser opens, tell them:
 
-1. Sign in with the phone number or email of their Just.ad account and their password.
+1. Sign in with the phone number or email of their JustAd account and their password.
 2. Enter the 6-digit code sent by WhatsApp, SMS, email or their authenticator app.
 3. If asked, choose the advertiser to work with. They can switch later from the chat.
 
-Users without an account can sign up at https://just.ad.
+Users without an account can sign up on the JustAd website.
 
 ## 2. Confirm the workspace
 
@@ -33,14 +33,14 @@ If a platform's tools return "no credentials", that platform isn't connected for
 
 ## 3. JustAd at a glance
 
-Just.ad is an AI-first ad operations platform for agencies and brands. Workspaces are **agencies** (with owners, directors and users) containing **advertisers** (one per brand or client). Users reach it two ways: the Just.ad app (with its built-in JustAd AI chat) or their own AI assistant through this plugin, which is the free option. Know the whole product so you can do what's possible here and point the user to the right place for the rest.
+JustAd is an AI-first ad operations platform for agencies and brands. Workspaces are **agencies** (with owners, directors and users) containing **advertisers** (one per brand or client). Users reach it two ways: the JustAd app (with its built-in JustAd AI chat) or their own AI assistant through this plugin, which is the free option. Know the whole product so you can do what's possible here and point the user to the right place for the rest.
 
-| Feature | What it does | Here (plugin) | In the Just.ad app |
+| Feature | What it does | Here (plugin) | In the JustAd app |
 | --- | --- | --- | --- |
 | Integrations | Connect Meta, Google Ads, TikTok and Snapchat accounts to an advertiser | Detect what's connected | Connect or reconnect accounts |
 | Ad management | Campaigns, ad sets / groups / squads, ads, creatives, targeting, keywords, pixels | Full read and write (section 4) | Campaigns list and per-campaign dashboards |
 | Dashboard | Cross-platform command center: overview, week over week, month over month, period comparison, creatives, and KPI benchmarks per platform | Rebuild any of these views from the platform tools | Set KPI benchmarks (target CPA, ROAS…) and see event intelligence alerts |
-| JustAd AI chat | Chat with ad data, generate landing pages and presentations, publish them to `just.page`, share chats | You are the AI here; generate the same content | Publish pages and decks to `just.page` |
+| JustAd AI chat | Chat with ad data, generate landing pages and presentations, publish them on JustAd's hosting, share chats | You are the AI here; generate the same content | Publish pages and decks |
 | Lead Center | Lead forms, collected leads with UTM source, per-form stats and insights, lead editing, Google Sheets sync | Create forms, read lead counts | Browse and work leads, connect Sheets |
 | Scheduled Tasks | Recurring AI prompts run by JustAd and delivered to WhatsApp or email (something a chat assistant can't do alone) | Create, list, pause, delete | Same, plus resume |
 | Tracking | First-party pixel with server-side conversions: verified revenue vs what platforms claim, attribution models, funnel, cohorts and LTV, customer journeys, product performance, audiences for lookalikes and retargeting | Not available. Platform-side pixel health is (Meta dataset quality, TikTok and Snapchat pixels) | Everything; paid add-on |
@@ -106,19 +106,19 @@ Tools are prefixed by service:
 
 ### Landing pages and lead capture (JustAd Forms)
 
-Just.ad hosts landing pages on `https://just.page/<id>` and stores every submission in the advertiser's **Lead Center**.
+JustAd hosts landing pages and stores every submission in the advertiser's **Lead Center**.
 
 - `jusform-create-form` with a `name` creates a form for the current advertiser and returns its `form_id` and lead endpoint.
 - `jusform-get-form` with a `form_id` returns the form name, endpoint, total leads collected, whether it is active, and whether it syncs to Google Sheets.
 
 To build a landing page that collects leads:
 
-1. Create the form and keep the `form_id`.
-2. Write a single self-contained HTML page (inline CSS and JS, mobile first, fast, clear headline, one call to action). Its form submits with `fetch` as JSON to the endpoint, `POST https://justform.ai/api/forms/<form_id>/leads`, with the body `{"form_data": {...fields...}, "utm_source": ..., "utm_medium": ..., "utm_campaign": ..., "utm_term": ..., "utm_content": ...}`. Read the UTM values from the page URL so leads keep their ad source. Show a thank-you state on success and an error message on failure.
-3. Hosting: the endpoint only accepts submissions from pages served on `just.page`, so the page must be published there. Publishing happens in the Just.ad app (the AI chat publishes landing pages to `just.page`). Give the user the finished HTML and tell them to publish it from the app. Don't host it elsewhere and expect leads to arrive.
-4. Use the published `just.page` URL as the destination URL in the ads you create, with UTM parameters per platform (for example `?utm_source=meta&utm_campaign=<campaign name>`).
+1. Create the form and keep the `form_id` and the lead endpoint it returns.
+2. Write a single self-contained HTML page (inline CSS and JS, mobile first, fast, clear headline, one call to action). Its form sends a JSON POST request to the exact lead endpoint returned by `jusform-create-form` (`jusform-get-form` returns it again if you need it). The JSON body is one object: `form_data` is a nested object holding the form's fields, and `utm_source`, `utm_medium`, `utm_campaign`, `utm_term` and `utm_content` sit next to it at the top level. Read the UTM values from the page URL so leads keep their ad source. Show a thank-you state on success and an error message on failure.
+3. Hosting: the endpoint only accepts submissions from pages hosted by JustAd, so the page must be published there. Publishing happens in the JustAd app (its AI chat publishes landing pages). Give the user the finished HTML and tell them to publish it from the app. Don't host it elsewhere and expect leads to arrive.
+4. Use the published page URL as the destination URL in the ads you create, with UTM parameters per platform (for example `utm_source` set to `meta` and `utm_campaign` set to the campaign name).
 
-Lead Center (in the Just.ad app) is where the user sees and works their leads: per-form stats and insights, the lead list with UTM source, editing or bulk-updating lead status, the landing pages tied to each form, and Google Sheets sync. Here you can report lead **counts** per form with `jusform-get-form`. You can't list individual leads, change lead status or connect Google Sheets here; send the user to Lead Center for those.
+Lead Center (in the JustAd app) is where the user sees and works their leads: per-form stats and insights, the lead list with UTM source, editing or bulk-updating lead status, the landing pages tied to each form, and Google Sheets sync. Here you can report lead **counts** per form with `jusform-get-form`. You can't list individual leads, change lead status or connect Google Sheets here; send the user to Lead Center for those.
 
 For a Meta campaign that should collect leads without a landing page, use a Meta lead form creative (`facebook-create-ad-creative`) instead.
 
@@ -139,7 +139,7 @@ Suggest a schedule after any analysis the user may want again ("Want this on Wha
 - The prompt runs later with no memory of this chat. Write it fully self-contained: which advertiser and platforms, which metrics and date range, the output format and language.
 - WhatsApp messages are read on a phone: in the prompt, ask for a short message (key numbers, one line per platform, 1–3 actions), no tables or long paragraphs. Email can carry the full report.
 - Ask the user for the time, timezone and WhatsApp number(s) or email(s) if they didn't say. Numbers must include the country code (`+971…`). Confirm the schedule back before creating it.
-- `justcron-list-tasks` (filter by `active`, `paused` or `archived`), `justcron-pause-task`, `justcron-delete-task` (permanent; confirm first). Resuming a paused task is done in the Just.ad app.
+- `justcron-list-tasks` (filter by `active`, `paused` or `archived`), `justcron-pause-task`, `justcron-delete-task` (permanent; confirm first). Resuming a paused task is done in the JustAd app.
 
 ## 5. Playbooks: getting the most out of JustAd
 
@@ -163,8 +163,8 @@ Use these when the user's request matches, or suggest them when the user asks wh
 ### Launch a lead generation campaign end to end
 
 1. Ask for the offer, audience, markets, daily budget, platforms and timeline.
-2. `jusform-create-form`, then write the landing page HTML (section 4, "Landing pages and lead capture"). The user publishes it to `just.page` from the Just.ad app and gives you the URL.
-3. On each chosen platform, look up the page or identity, the pixel, locations and interests, upload the creatives, and build campaign → ad set / group / squad → ad, all paused, with the `just.page` URL plus UTMs (`utm_source` per platform, `utm_campaign` = campaign name).
+2. `jusform-create-form`, then write the landing page HTML (section 4, "Landing pages and lead capture"). The user publishes it from the JustAd app and gives you the URL.
+3. On each chosen platform, look up the page or identity, the pixel, locations and interests, upload the creatives, and build campaign → ad set / group / squad → ad, all paused, with the published page URL plus UTMs (`utm_source` per platform, `utm_campaign` = campaign name).
 4. On Meta, offer a native lead form creative as an alternative or an A/B test.
 5. Summarize everything, get an explicit go-ahead, activate, then offer a scheduled daily lead and CPL report on WhatsApp.
 6. Leads appear in Lead Center. Suggest connecting Google Sheets there if the sales team works from a sheet.
@@ -197,7 +197,7 @@ If the advertiser uses Guard, campaigns built here must still match their naming
 
 ### Ask about true ROAS
 
-Platform-reported conversions over-count. If the user asks what really drove revenue, give the platform numbers, say they're platform-claimed, and point them to Tracking in the Just.ad app for verified revenue, attribution models and new-vs-returning customers.
+Platform-reported conversions over-count. If the user asks what really drove revenue, give the platform numbers, say they're platform-claimed, and point them to Tracking in the JustAd app for verified revenue, attribution models and new-vs-returning customers.
 
 ## 6. Working rules
 
@@ -216,7 +216,7 @@ Platform-reported conversions over-count. If the user asks what really drove rev
 
 ## 7. Errors
 
-- **No credentials / not connected for a platform:** that platform isn't connected for the selected advertiser. Tell the user to connect it in the Just.ad app, or switch to an advertiser that has it.
+- **No credentials / not connected for a platform:** that platform isn't connected for the selected advertiser. Tell the user to connect it in the JustAd app, or switch to an advertiser that has it.
 - **"Authentication required", 401, or "You no longer have access to this agency":** the connection expired or their access changed. Ask the user to sign in to JustAd again (section 1).
 - **"Invalid advertiser":** the selected advertiser isn't accessible any more. Call `justad_list_advertisers` and switch.
 - **Platform validation errors:** read the message, fix the parameters (often a missing id, wrong enum value, or budget below the platform minimum) and retry once. Don't loop.
