@@ -12,7 +12,7 @@ You write the page yourself as a single HTML file. `jusform-create-form` supplie
 Reference files:
 
 - [references/market-and-industry.md](references/market-and-industry.md): goals, form fields, images and style by industry; chat channels, formats and language rules by market. Read it while settling the brief.
-- [references/tracking-and-consent.md](references/tracking-and-consent.md): finding pixel ids, installing each platform, the event map, consent rules by country. Read it before planning tracking, and whenever the page has any tracker or form.
+- [references/tracking-and-consent.md](references/tracking-and-consent.md): finding pixel ids, setup for each platform, the event map, consent rules by country. Read it before planning tracking, and whenever the page has any tracker or form.
 - [references/page-code.md](references/page-code.md): working code for the form, international phone field, submission, consent, language switch and countdown. Read it before writing the HTML.
 
 ## 1. Start
@@ -179,10 +179,10 @@ Write one complete HTML file, from doctype to closing tag, with inline CSS and J
 - Use the phone field in the code reference. It has a country selector, sends the full international number and needs no library.
 - HTML-escape all text the user supplies.
 
-**What the JustAd app removes.** Saving a page in the app's editor strips unsafe code. An inline script is deleted whole if it contains cookie access, `localStorage` or `sessionStorage` writes, `eval`, `document.write`, or a script redirect to another site. The `type` on inline scripts is dropped too, so blocking a tracker with a `text/plain` type stops working and the tracker would run without consent. So:
+**What the JustAd app removes.** Saving a page in the app's editor strips unsafe code. An inline script is deleted whole if it reads or sets cookies, saves to browser storage, builds code from text, writes markup straight into the document, or redirects to another site. The `type` on inline scripts is dropped too, so a `text/plain` type doesn't hold a tracker back, and it would start without consent. So:
 
 - Keep the language choice in the URL and the consent choice in memory.
-- Load trackers from a function that runs after consent.
+- Start trackers only after consent, using the consent code in the code reference.
 - Use ordinary links for checkout, app stores and chat.
 - Keep trackers and the form in separate script tags, so losing one doesn't break the other.
 

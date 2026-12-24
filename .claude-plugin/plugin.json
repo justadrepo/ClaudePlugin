@@ -2,7 +2,7 @@
   "name": "justad",
   "displayName": "JustAd",
   "description": "Give Claude the brain of a super marketer. JustAd connects Claude to your live Meta (Facebook and Instagram), TikTok, Google Ads and Snapchat accounts and takes you from idea to results in one chat: research markets, keywords and competitors, plan budgets, write ad copy in Arabic and English, and build campaigns with step-by-step guidance. Audit accounts to find wasted spend, compare accounts side by side, and turn your numbers into shareable dashboards and client-ready presentations. Create landing pages that capture leads, and get scheduled reports and alerts on WhatsApp or email. Scheduled reports are written by Anthropic's Claude on Amazon Bedrock (AWS), run by JustAd.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "author": {
     "name": "JustAd",
     "url": "https://just.ad"
