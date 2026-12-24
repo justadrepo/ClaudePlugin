@@ -44,7 +44,7 @@ Confirm a short plan before pulling data, unless told to go ahead.
 
 ## 3. Pull the data
 
-Read [references/platform-data.md](references/platform-data.md) before the first insights call, for each platform's tools, fields and quirks.
+Read `platform-data` in this skill's `references` folder before the first insights call, for each platform's tools, fields and quirks.
 
 Using the same dates throughout, pull totals for both periods, a daily series, each breakdown and any ad set or ad rows. Follow pagination to the end. On a rate limit, wait and retry once. On other errors, give the message, skip that section and continue. Never substitute other data.
 

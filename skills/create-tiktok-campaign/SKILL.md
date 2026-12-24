@@ -12,7 +12,7 @@ Always:
 - Write nothing before the plan is approved (step 5). Only a new pixel can come earlier, with its own yes.
 - Create everything paused. Pass `operation_status` `DISABLE` explicitly. If it is missing, TikTok uses `ENABLE` and can spend at once.
 
-Read [references/objectives-and-payloads.md](references/objectives-and-payloads.md) (objectives, events, create fields) when the goal is chosen and again before creating. Read [references/creative-and-spark-ads.md](references/creative-and-spark-ads.md) (Spark Ads, media, covers, copy, buttons) at step 3.
+Read `objectives-and-payloads` in this skill's `references` folder (objectives, events, create fields) when the goal is chosen and again before creating. Read `creative-and-spark-ads` in this skill's `references` folder (Spark Ads, media, covers, copy, buttons) at step 3.
 
 ## Start
 

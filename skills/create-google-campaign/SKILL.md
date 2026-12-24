@@ -7,8 +7,8 @@ description: Build a new Google Ads campaign with the JustAd tools, created paus
 
 Get facts from the account before asking. Back recommendations with a number or call them estimates. Never invent ids, volumes, costs or claims. Create nothing until the user approves the full plan.
 
-- [references/keyword-research.md](references/keyword-research.md): read before choosing Search keywords.
-- [references/build-and-errors.md](references/build-and-errors.md): read before creating anything, for Demand Gen, for build sheets, and when a call fails.
+- `keyword-research` in this skill's `references` folder: read before choosing Search keywords.
+- `build-and-errors` in this skill's `references` folder: read before creating anything, for Demand Gen, for build sheets, and when a call fails.
 
 ## What can be built here
 

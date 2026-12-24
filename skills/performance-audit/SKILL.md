@@ -9,8 +9,8 @@ Answer the user's question with their own numbers, then say what to do. Use only
 
 For a broad scorecard (structure, tracking, creative, landing pages), use the "Full account audit" playbook in the justad-strategy skill. If both fit, use this one.
 
-- [references/data-recipes.md](references/data-recipes.md): tools, fields and quirks. Read the shared rules and the platforms in scope before fetching.
-- [references/sections.md](references/sections.md): thresholds per section and keyword rules. Read before giving verdicts.
+- `data-recipes` in this skill's `references` folder: tools, fields and quirks. Read the shared rules and the platforms in scope before fetching.
+- `sections` in this skill's `references` folder: thresholds per section and keyword rules. Read before giving verdicts.
 
 ## 1. Start
 

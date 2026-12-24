@@ -7,7 +7,7 @@ description: Build a new Meta (Facebook and Instagram) campaign with JustAd, cre
 
 Don't ask for what the user said or a tool can show. Give each recommendation a reason: a number from this account, or "default, no history". Never invent ids or numbers. Batch related questions.
 
-Read [references/objectives.md](references/objectives.md) before drafting the plan (valid combinations, ad set fields, special categories, errors) and [references/creatives.md](references/creatives.md) once the creative source is known (payloads).
+Read `objectives` in this skill's `references` folder before drafting the plan (valid combinations, ad set fields, special categories, errors) and `creatives` in this skill's `references` folder once the creative source is known (payloads).
 
 ## 1. Account
 

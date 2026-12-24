@@ -7,7 +7,7 @@ description: Build a landing page that turns traffic into leads, calls, chats, b
 
 Write one self-contained HTML file that gets the visitor to do one thing. `jusform-create-form` supplies the lead endpoint, and leads land in Lead Center. The endpoint accepts only JustAd-hosted pages, so the form fails in previews and on other hosts. You can't publish: the user does that from the JustAd app.
 
-Read [references/tracking-and-consent.md](references/tracking-and-consent.md) before planning any page with a tracker or form. It has pixel ids, events and consent rules by country.
+Read `tracking-and-consent` in this skill's `references` folder before planning any page with a tracker or form. It has pixel ids, events and consent rules by country.
 
 ## 1. Settle the brief
 

@@ -48,7 +48,7 @@ Ask open points in one message, with defaults.
 
 ## 3. Fetch
 
-Read [references/data-fetch.md](references/data-fetch.md) before the first performance call, for calls, units, objectives and traps. Fetch the same breakdowns for both sides.
+Read `data-fetch` in this skill's `references` folder before the first performance call, for calls, units, objectives and traps. Fetch the same breakdowns for both sides.
 
 A switch is saved and affects every later call on the connection, including other chats. A badly timed one silently puts one client's numbers under the other's name. Tell the user first, then:
 

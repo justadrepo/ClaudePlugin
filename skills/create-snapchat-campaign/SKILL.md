@@ -5,7 +5,7 @@ description: Build a new Snapchat ad campaign with the JustAd tools, created pau
 
 # Create a Snapchat campaign
 
-Read [references/build-payloads.md](references/build-payloads.md) (fields, targeting, errors) before writing `targeting`, before building, and when a call fails.
+Read `build-payloads` in this skill's `references` folder (fields, targeting, errors) before writing `targeting`, before building, and when a call fails.
 
 ## Rules
 
