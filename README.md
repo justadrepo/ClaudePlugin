@@ -43,7 +43,7 @@ The plugin also gives Claude the playbooks a senior marketer uses before and aro
 
 Claude backs every recommendation with numbers from your accounts and JustAd's research tools, and clearly marks anything that's an estimate.
 
-Some parts of the Just.ad platform are only in the Just.ad app. These include first-party tracking and attribution (real ROAS, deduplicated across platforms), the Command Center dashboard, publishing pages to `just.page`, Guard and Just.credit. When you need one of them, Claude does what it can in the chat and tells you where to go in the app.
+Some parts of the Just.ad platform are only in the Just.ad app. These include first-party tracking and attribution (real ROAS, deduplicated across platforms), the Command Center dashboard, publishing pages to `just.page`, Guard and Just Credit. When you need one of them, Claude does what it can in the chat and tells you where to go in the app.
 
 ## Commands
 

@@ -2,7 +2,7 @@
   "name": "justad",
   "displayName": "JustAd",
   "description": "Give Claude the brain of a super marketer. JustAd, the AI Marketing OS, lets Claude plan, launch, diagnose and optimize your Meta, TikTok, Google Ads and Snapchat campaigns, build lead-capture landing pages, and send you scheduled reports and alerts on WhatsApp, all from one chat. Scheduled reports are written by Anthropic's Claude on Amazon Bedrock (AWS), run by JustAd.",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "author": {
     "name": "JustAd",
     "url": "https://just.ad"
