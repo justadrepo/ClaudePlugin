@@ -83,7 +83,7 @@ Use when the user has a budget and asks how to spend it, or for a new launch or 
 
 ### Full account audit
 
-Use for "audit my account", new clients, or before an agency pitch.
+Use for a broad scorecard across every platform, new clients, or before an agency pitch. For a deep audit of one account, campaign or ad, or a specific question such as wasted spend or a rising CPA, use the performance-audit skill.
 
 1. Pull 30 to 90 days of data from every connected platform.
 2. Check and score each area (good, needs work, critical):
@@ -128,5 +128,5 @@ For agencies and anyone reporting upward:
 
 1. Pull the period and comparison data from every platform.
 2. Structure it as an executive summary (3 bullets), KPIs against targets, what worked, what didn't and why, actions taken, and next steps.
-3. Write it in the client's language and currency. Offer a monthly email version with `justcron-create-task`, and point to Dashboards and Decks in the JustAd app for branded, shareable versions.
+3. Write it in the client's language and currency. For a file to share, use the create-dashboard skill (HTML) or the create-presentation skill (slides). Offer a monthly email version with the schedule-report skill. To publish on JustAd's hosting, point to Dashboards and Decks in the JustAd app.
 

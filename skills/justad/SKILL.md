@@ -67,7 +67,7 @@ Tools are prefixed by service:
 
 - **Accounts and assets:** `facebook-get-ad-accounts-list`, `facebook-get-pages-and-instagram-accounts` (page and Instagram ids for creatives), `facebook-get-pixels`.
 - **Browse:** `facebook-get-ad-campaigns`, `facebook-get-campaign-details`, `facebook-get-ad-sets-list`, `facebook-get-ad-set-details`, `facebook-get-ads-list`, `facebook-get-ad-details`, `facebook-get-ad-preview` (how an ad renders per placement).
-- **Performance:** `facebook-get-insights` for one object with breakdowns (age, gender, placement, country, day). `facebook-get-ad-entities` for metrics across many campaigns, ad sets or ads at once, with filters and sorting (best for "top 10 ads by CPA").
+- **Performance:** `facebook-get-insights` with `objectID`, `time_range` and optional breakdowns (age, gender, placement, country, hour). For metrics across many campaigns, ad sets or ads at once ("top 10 ads by CPA"), pass the ad account as `objectID` and set `level` to `campaign`, `adset` or `ad`, then sort the rows yourself. For a daily trend of the whole account, use `facebook-get-ad-entities` with `level` `account` and `time_increment` `"1"`. Don't use it for campaign, ad set or ad metrics, because they can come back missing.
 - **Delivery health:** `facebook-get-errors` explains why something isn't delivering and lists Meta's recommendations.
 - **Pixel and dataset health:** `facebook-get-dataset-details`, `facebook-get-dataset-stats` (event volume, last 28 days max), `facebook-get-dataset-quality` (Event Match Quality and match-key coverage).
 - **Targeting:** `facebook-search-geo-locations`, `facebook-search-interests`.
@@ -131,7 +131,7 @@ Proactively offer it, preferring WhatsApp for anything short and time-sensitive:
 - "Every morning at 8:00, WhatsApp me yesterday's spend, leads and CPL per platform."
 - "Every Monday at 9:00, send a week-over-week summary to me and my manager on WhatsApp."
 - "Daily at 18:00, WhatsApp me if any campaign's CPA is 30% above its 7-day average, or if anything stopped delivering."
-- "On the 1st of each month, email the full monthly report to the client."
+- "Once a month, email the full monthly report to the client." (Monthly tasks repeat on the day of the month they were created.)
 
 Suggest a schedule after any analysis the user may want again ("Want this on WhatsApp every Monday?"). Several numbers can receive the same task, which is useful for sharing with a team or a client.
 
@@ -139,16 +139,35 @@ Suggest a schedule after any analysis the user may want again ("Want this on Wha
 - The prompt runs later with no memory of this chat. Write it fully self-contained: which advertiser and platforms, which metrics and date range, the output format and language.
 - WhatsApp messages are read on a phone: in the prompt, ask for a short message (key numbers, one line per platform, 1–3 actions), no tables or long paragraphs. Email can carry the full report.
 - Ask the user for the time, timezone and WhatsApp number(s) or email(s) if they didn't say. Numbers must include the country code (`+971…`). Confirm the schedule back before creating it.
-- `justcron-list-tasks` (filter by `active`, `paused` or `archived`), `justcron-pause-task`, `justcron-delete-task` (permanent; confirm first). Resuming a paused task is done in the JustAd app.
+- `justcron-list-tasks` (filter by `active` or `paused`), `justcron-pause-task`, `justcron-delete-task` (permanent; confirm first). Resuming a paused task is done in the JustAd app. Tasks can't be edited: to change one, create a replacement and delete the old one.
+- The schedule-report skill has the full workflow, including how to write the prompt.
 
 ## 5. Playbooks: getting the most out of JustAd
 
-Use these when the user's request matches, or suggest them when the user asks what JustAd can do.
+### Guided workflows
+
+These jobs have their own skill, the same workflows the JustAd AI chat runs. When a request matches one, use that skill instead of the short playbooks below:
+
+| The user wants to | Skill |
+| --- | --- |
+| Create a Meta, Google, TikTok or Snapchat campaign | create-facebook-campaign, create-google-campaign, create-tiktok-campaign, create-snapchat-campaign |
+| Audit an account or campaign, or find out why results changed | performance-audit |
+| Compare two ad accounts | compare-accounts |
+| Get a shareable HTML dashboard | create-dashboard |
+| Build a landing page, with or without a lead form | create-landing-page |
+| Make a slide deck | create-presentation |
+| Get a recurring report or alert, or manage existing ones | schedule-report |
+
+If a request needs several, work out the order first, tell the user, and finish one before starting the next. A landing page comes before the campaign that sends traffic to it: the user publishes the page and gives you its URL, and the campaign uses that URL. For the same campaign on several platforms, agree the shared parts once (goal, audience, offer, budget split), then run each platform's skill in turn. A scheduled report comes last.
+
+### Short playbooks
+
+Use these when the user's request matches and no guided workflow fits better, or suggest them when the user asks what JustAd can do.
 
 ### Cross-platform performance review ("how are my ads doing?")
 
 1. `justad_list_advertisers` to confirm the advertiser. Agree a date range (default: last 7 days vs the previous 7).
-2. Pull spend, impressions, clicks, results, cost per result and ROAS (where there's purchase value) from every connected platform: `facebook-get-ad-entities` or `facebook-get-insights`, `tiktok-get-insights`, `snapchat-get-insights`, `google_ads_query`.
+2. Pull spend, impressions, clicks, results, cost per result and ROAS (where there's purchase value) from every connected platform: `facebook-get-insights`, `tiktok-get-insights`, `snapchat-get-insights`, `google_ads_query`.
 3. Present one table by platform, then the top and bottom campaigns by cost per result, and the change versus the previous period (the app's week over week view).
 4. End with 3 concrete actions (shift budget from X to Y, pause ad Z, refresh creative in ad set W). Don't apply them until the user agrees.
 

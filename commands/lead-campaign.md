@@ -3,7 +3,7 @@ description: Plan and build a lead generation campaign with a JustAd form, a lan
 argument-hint: "[offer or product]"
 ---
 
-Build a lead generation campaign end to end, following the "Launch a lead generation campaign end to end" playbook in the justad skill.
+Build a lead generation campaign end to end, using the create-landing-page skill for the page and form, then the create-campaign skill of each chosen platform (create-facebook-campaign, create-google-campaign, create-tiktok-campaign or create-snapchat-campaign) for the ads. The steps below set the order.
 
 Offer: $ARGUMENTS
 
