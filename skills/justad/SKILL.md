@@ -5,7 +5,7 @@ description: Use the JustAd tools (the justad MCP server) to manage Meta (Facebo
 
 # JustAd
 
-The `justad` MCP server gives you the user's JustAd workspace. Everything is scoped to one **advertiser** (a brand or client inside an agency) at a time:
+The `justad` MCP server gives you the user's JustAd workspace. Tools act on one selected **advertiser** (a brand or client inside an agency) at a time, and the connection can switch to any advertiser the user's JustAd account can access:
 
 - **Ad platforms:** the Meta, TikTok, Google Ads and Snapchat accounts connected to that advertiser. Read performance, build campaigns end to end, upload creatives, manage targeting, keywords and pixels.
 - **JustAd Forms:** lead capture endpoints for landing pages hosted by JustAd. Leads land in the advertiser's Lead Center in the JustAd app.
