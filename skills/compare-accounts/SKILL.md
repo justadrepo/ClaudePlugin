@@ -24,7 +24,7 @@ An advertiser has at most one attached account per platform. Only Meta reads can
 
 - No switch is needed for two Meta accounts in the same list or two platforms under one advertiser. Other pairs need two advertisers.
 - Outside Meta, a listed account that isn't attached can't be read until it is connected to an advertiser in the JustAd app. Never show the attached account's numbers under another name.
-- Stop if both are the same account or only one is reachable. "No credentials" means the platform isn't connected for that advertiser. Google `customer.manager` true has no campaign metrics: a client account must be attached.
+- Stop if both are the same account or only one is reachable. "No credentials" means the platform isn't connected for that advertiser. A Google manager account (`manager` is true) has no campaign metrics: a client account must be attached.
 - Take currency and timezone from the tools, never from the account name.
 
 ## 2. Agree the setup

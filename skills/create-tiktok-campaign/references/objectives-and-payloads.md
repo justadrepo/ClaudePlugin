@@ -45,17 +45,10 @@ Required: `campaign_id`, `adgroup_name`, `billing_event`, `budget`, `budget_mode
 
 ## Ad
 
-```json
-{"adgroup_id": "ID", "creatives": [{
-  "ad_name": "UGC_15s | AR", "ad_format": "SINGLE_VIDEO",
-  "video_id": "ID", "image_ids": ["COVER_ID"],
-  "ad_text": "TEXT", "call_to_action": "SHOP_NOW",
-  "landing_page_url": "ADDRESS",
-  "identity_id": "ID", "identity_type": "TT_USER",
-  "operation_status": "DISABLE"}]}
-```
+Send `adgroup_id` and `creatives`, a list with one object per ad. Each object holds `ad_name`, `ad_format`, `video_id`, `image_ids` (a list with the cover's id), `ad_text`, `call_to_action`, `landing_page_url`, `identity_id`, `identity_type` and `operation_status`.
 
-- Every creative needs its own `operation_status`.
+- Every creative needs its own `operation_status`, set to `DISABLE`.
+- Video: `SINGLE_VIDEO`.
 - Image: `SINGLE_IMAGE`, `image_ids`, no `video_id`.
 - Spark: `tiktok_item_id` and the owner's identity. No `video_id`, `image_ids` or `display_name`.
 - App: `app_name`, `deeplink` for re-engagement.

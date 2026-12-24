@@ -23,7 +23,7 @@ If the type can't be completed here, say so first, then offer Search or Demand G
 
 1. If `justad_list_advertisers` isn't available, follow the justad-connect skill. Otherwise confirm the advertiser; change it with `justad_switch_advertiser`.
 2. Call `google_ads_get_customer_profile` and state account name, currency and time zone.
-3. Stop if `customer.manager` is true or status is not `ENABLED`. Test accounts never serve: warn and ask.
+3. Stop if `manager` is true (a manager account) or status is not `ENABLED`. Test accounts never serve: warn and ask.
 
 `google_ads_query` takes no `OR`, brackets around conditions, functions or joins, and returns field names in camelCase.
 
@@ -73,7 +73,7 @@ One responsive search ad per ad group, in its language: `headlines` 3 to 15 (30 
 
 ## 5. Conversions and EU declaration
 
-Query enabled `conversion_action` rows (`name`, `category`, `primary_for_goal`), then 30-day counts from `customer`: `segments.conversion_action_name`, `metrics.conversions`, `metrics.conversions_value`.
+Query enabled `conversion_action` rows (`name`, `category`, `primary_for_goal`), then 30-day counts from `customer`: the segment `conversion_action_name` with the metrics `conversions` and `conversions_value`.
 
 - 30 or more on a relevant action: conversion bidding.
 - Under 30: `MANUAL_CPC` (Search) or `MAXIMIZE_CONVERSIONS` with no target, with a warning.
@@ -100,7 +100,7 @@ All amounts, sent and reported, are micros: amount × 1,000,000 in any currency 
 - `TARGET_CPA` requires `target_cpa_micros` (optional with `MAXIMIZE_CONVERSIONS`).
 - `TARGET_ROAS` requires `target_roas`, where 2.0 is 200% (optional with `MAXIMIZE_CONVERSION_VALUE`).
 
-Dates are `YYYY-MM-DD` in the account time zone, tomorrow or later. For Search with both start and end dates, `budget.amount_micros` is the total for the whole flight (daily figure × days), and only `google_ads_create_full_campaign` supports it. Demand Gen takes no dates at creation; set them with `google_ads_update_campaign` while paused.
+Dates are `YYYY-MM-DD` in the account time zone, tomorrow or later. For Search with both start and end dates, the budget's `amount_micros` is the total for the whole flight (daily figure × days), and only `google_ads_create_full_campaign` supports it. Demand Gen takes no dates at creation; set them with `google_ads_update_campaign` while paused.
 
 ## 7. Plan and approval
 

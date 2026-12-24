@@ -40,22 +40,21 @@ Google has none. Infer it from conversion category (PURCHASE, SUBMIT_LEAD_FORM),
 
 ## Google Ads
 
-`google_ads_query` returns camelCase keys. Cost is in micros: divide by 1,000,000. `metrics.ctr` is a fraction.
+`google_ads_query` takes one GAQL query and returns camelCase keys. Cost is in micros: divide by 1,000,000. The `ctr` metric is a fraction.
 
-`SELECT <fields>, metrics.cost_micros, metrics.impressions, metrics.clicks, metrics.conversions, metrics.conversions_value FROM <resource> WHERE segments.date BETWEEN '<since>' AND '<until>'`
+Every query selects the metrics `cost_micros`, `impressions`, `clicks`, `conversions` and `conversions_value`, filters the date segment to the exact dates with `BETWEEN`, and adds fields by resource. Write each field in full GAQL form, with its resource, `metrics` or `segments` in front.
 
-- `customer`: `customer.currency_code`, or `segments.` with `date`, `device`, `hour` or `ad_network_type`
-- `campaign`: `campaign.` with `id`, `name`, `advertising_channel_type`, `bidding_strategy_type`
-- `age_range_view`: `ad_group_criterion.age_range.type`
-- `gender_view`: `ad_group_criterion.gender.type`
-- `geographic_view`: `geographic_view.country_criterion_id` (names in `geo_target_constant`)
-- `ad_group_ad`: `ad_group_ad.ad.id`, `ad_group_ad.ad.type`
+- `customer`: `currency_code`, or one of the segments `date`, `device`, `hour`, `ad_network_type`
+- `campaign`: `id`, `name`, `advertising_channel_type`, `bidding_strategy_type`
+- `age_range_view`, `gender_view`: the `type` of `age_range` or `gender` on `ad_group_criterion`
+- `geographic_view`: `country_criterion_id` (names in `geo_target_constant`)
+- `ad_group_ad`: the `id` and `type` of its `ad`
 
 Rules:
 
-- Always also query `segments.conversion_action_name`, `segments.conversion_action_category` and the conversion metrics from `campaign`, without cost. CPA = total cost / conversions in the matching category.
-- For one campaign, use `FROM campaign` or lower and add `AND campaign.id = <id>`.
-- On views and `ad_group_ad` add `AND metrics.impressions > 0`.
+- Always also query the segments `conversion_action_name` and `conversion_action_category` with the conversion metrics from `campaign`, without cost. CPA = total cost / conversions in the matching category.
+- For one campaign, query `campaign` or lower and filter by campaign id.
+- On views and `ad_group_ad`, keep only rows with impressions above 0.
 - Performance Max is missing from ad, age and gender reports. State its spend share.
 - No `OR`, functions or brackets in `WHERE`. Fix a rejected field once, then skip it. No reach or frequency.
 

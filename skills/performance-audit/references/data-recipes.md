@@ -44,35 +44,30 @@ No tool returns currency or timezone, so ask once. Structure: `tiktok-get-campai
 
 ## Google Ads
 
-`google_ads_get_customer_profile` gives currency, time zone and `customer.manager`. A manager account has no metrics: ask the user to connect the client account.
+`google_ads_get_customer_profile` gives currency, time zone and the `manager` flag. A manager account has no metrics: ask the user to connect the client account.
 
-**`google_ads_query`:** one GAQL `query` per call. Row keys are camelCase, some numbers are strings. No `OR`, functions or joins. Segments in `WHERE` must be in `SELECT`, except `segments.date`.
+**`google_ads_query`:** one GAQL `query` per call. Row keys are camelCase, some numbers are strings. No `OR`, functions or joins. Segments in `WHERE` must be in `SELECT`, except the date.
 
-```sql
-SELECT <fields>, metrics.cost_micros, metrics.impressions, metrics.clicks,
-  metrics.conversions, metrics.conversions_value
-FROM <resource> WHERE segments.date BETWEEN '<since>' AND '<until>'
-ORDER BY metrics.cost_micros DESC LIMIT 500
-```
+Every query selects the metrics `cost_micros`, `impressions`, `clicks`, `conversions` and `conversions_value`, filters the date segment to the exact dates with `BETWEEN`, sorts by cost, highest first, and uses `LIMIT 500`. Write each field below in full GAQL form, with its resource, `metrics` or `segments` in front.
 
-The result is `metrics.conversions`. Narrow with `AND campaign.id IN (<ids>)` on `campaign` or lower.
+The result is the `conversions` metric. Narrow by campaign id on `campaign` or lower.
 
 | Resource | Fields |
 | --- | --- |
-| `customer`, `campaign` | `segments.date`, `segments.day_of_week`, `segments.hour`, `segments.device`, `segments.ad_network_type` |
-| `campaign` | `campaign.bidding_strategy_type`, `metrics.search_impression_share`, `metrics.search_rank_lost_impression_share`, `metrics.search_budget_lost_impression_share` |
-| `ad_group_ad` | `ad_group_ad.ad.id`, `ad_group_ad.ad.type`, `ad_group_ad.policy_summary.approval_status` |
-| `age_range_view`, `gender_view` | `ad_group_criterion.age_range.type`, `ad_group_criterion.gender.type` |
-| `geographic_view` | `geographic_view.country_criterion_id` |
-| `keyword_view` | `ad_group_criterion.keyword.text`, `ad_group_criterion.keyword.match_type`, `ad_group_criterion.system_serving_status`, `ad_group_criterion.quality_info.quality_score`, rank-lost share |
-| `search_term_view` | `search_term_view.search_term`, `search_term_view.status` |
+| `customer`, `campaign` | Segments `date`, `day_of_week`, `hour`, `device`, `ad_network_type` |
+| `campaign` | `bidding_strategy_type`, and metrics `search_impression_share`, `search_rank_lost_impression_share`, `search_budget_lost_impression_share` |
+| `ad_group_ad` | `id` and `type` of its `ad`, `approval_status` in `policy_summary` |
+| `age_range_view`, `gender_view` | `type` of `age_range` or `gender` on `ad_group_criterion` |
+| `geographic_view` | `country_criterion_id` |
+| `keyword_view` | On `ad_group_criterion`: `text` and `match_type` of `keyword`, `system_serving_status`, `quality_score` in `quality_info`. Also the rank-lost share |
+| `search_term_view` | `search_term`, `status` |
 
 Also `ad_group`, `asset_group` (Performance Max) and `group_placement_view` (sites and apps). Without cost or clicks:
 
-- Funnel: `segments.conversion_action_name`, `metrics.conversions` from `campaign`.
+- Funnel: the segment `conversion_action_name` with the `conversions` metric, from `campaign`.
 - Negatives: `campaign_criterion` and `ad_group_criterion` with `negative = TRUE`, `shared_criterion`, `campaign_shared_set`.
-- Disapproved keywords: `ad_group_criterion.approval_status` from `ad_group_criterion`, since `keyword_view` misses them.
-- Tracking: `conversion_action.status`, `conversion_action.primary_for_goal`. Flag no enabled primary action, or two counting one sale.
+- Disapproved keywords: `approval_status` from `ad_group_criterion`, since `keyword_view` misses them.
+- Tracking: `status` and `primary_for_goal` from `conversion_action`. Flag no enabled primary action, or two counting one sale.
 - Edits: `change_event`, last 30 days, `LIMIT` required.
 
 Budget-lost share exists only on campaigns. Shares are fractions: 0.0999 means under 10%, 0.9001 over 90%. Skip Frequency.

@@ -8,13 +8,9 @@
 - Image, `link_data`: `image_hash`, `link`, `message` (primary text), `name` (headline), `description`, `call_to_action`.
 - Video, `video_data`: `video_id`, `image_hash` (poster, required), `message`, `title` (headline), `link_description`, `call_to_action`.
 
-If Meta rejects `instagram_user_id`, use the top-level `instagram_actor_id`. Inline video lead form:
+If Meta rejects `instagram_user_id`, use the top-level `instagram_actor_id`.
 
-```json
-{"name": "LABEL", "object_story_spec": {"page_id": "ID", "video_data": {
-  "video_id": "ID", "image_hash": "HASH", "message": "TEXT", "title": "HEADLINE",
-  "call_to_action": {"type": "SIGN_UP", "value": {"lead_gen_form_id": "ID"}}}}}
-```
+Inline video lead form: `creative` holds `name` and `object_story_spec`. The spec holds `page_id` and `video_data`, with `video_id`, `image_hash`, `message`, `title` and `call_to_action`. The button has `type` `SIGN_UP` and a `value` object holding `lead_gen_form_id`.
 
 For website ads the button `value` is `{"link": "ADDRESS"}`. In a video this is the only destination, so never use `NO_BUTTON` for website goals. Send `image_hash`, not `image_url`, and never both.
 

@@ -8,10 +8,10 @@ Account, currency, timezone: `facebook-get-ad-accounts-list`. Ask if it's unclea
 
 `facebook-get-insights`: `objectID` (campaign, ad set, ad, or account id with `act_`), `time_range` (`since, until`), `level` (`account, campaign, adset, ad`), `breakdowns, action_attribution_windows, limit, after`.
 
-- No `fields`, date preset or time increment. For child rows, pass the parent id and child `level`. Page with `pagination.next_cursor`.
+- No `fields`, date preset or time increment. For child rows, pass the parent id and child `level`. Page with `next_cursor`.
 - `spend, cpc, cpm` are whole currency units; `ctr` is a percentage. `clicks, ctr, cpc` count all clicks; site clicks are `link_click`. Label which.
 - Frequency is impressions ÷ reach, single rows only.
-- `actions, action_values, cost_per_action_type, purchase_roas` are lists by type. Use one purchase type, usually `omni_purchase`; never add `purchase` or `offsite_conversion.fb_pixel_purchase`. Leads use `lead`. No cost for it means no results: show a dash.
+- `actions, action_values, cost_per_action_type, purchase_roas` are lists by type. Use one purchase type, usually `omni_purchase`; never add `purchase` or the pixel purchase type to it. Leads use `lead`. No cost for it means no results: show a dash.
 - Breakdowns: `["age","gender"]`, `["country"]`, `["region"]`, `["dma"]`, `["publisher_platform","platform_position"]`, `["impression_device"]`, `["hourly_stats_aggregated_by_advertiser_time_zone"]`. Region, DMA and hourly rows often lack website conversions: show delivery only and say why.
 - Daily: one insights call per day (several campaigns: account id with `level: "campaign"`). Over 31 days, pull weeks and skip weekday sections.
 - Daily for a whole account: `facebook-get-ad-entities` with `ad_account_id`, `level: "account"`, `time_increment: "1"`, `time_range`, `fields` (`spend`, not `amount_spent`). It can't return `actions`.
@@ -25,7 +25,7 @@ Account, currency, timezone: `facebook-get-ad-accounts-list`. Ask if it's unclea
 
 No tool returns currency or timezone: ask once.
 
-`tiktok-get-insights`: `data_level` (`AUCTION_CAMPAIGN, AUCTION_ADGROUP, AUCTION_AD`), `start_date, end_date`, `report_type` (`BASIC, AUDIENCE`), `dimensions, metrics`, `filtering` (`campaign_ids, adgroup_ids, ad_ids`), `page`, `page_size` (1000; check `page_info.total_page`).
+`tiktok-get-insights`: `data_level` (`AUCTION_CAMPAIGN, AUCTION_ADGROUP, AUCTION_AD`), `start_date, end_date`, `report_type` (`BASIC, AUDIENCE`), `dimensions, metrics`, `filtering` (`campaign_ids, adgroup_ids, ad_ids`), `page`, `page_size` (1000; check `total_page`).
 
 - Always pass `metrics` and the matching id dimension: `campaign_id`, `adgroup_id` or `ad_id`.
 - `BASIC` adds `stat_time_day` (about 30 days per call) or `stat_time_hour` (one day per call).
@@ -39,25 +39,24 @@ No tool returns currency or timezone: ask once.
 
 Account: `google_ads_get_customer_profile`. A manager account has no campaign data.
 
-`google_ads_query` takes one GAQL `query`. Always filter `segments.date BETWEEN 'SINCE' AND 'UNTIL'`, plus `campaign.id IN (IDS)` if narrower. Results are camelCase, such as `metrics.costMicros`.
+`google_ads_query` takes one GAQL `query`. Always filter the date segment to the exact dates with `BETWEEN`, plus the campaign ids if narrower. Results are camelCase. Write each field below in full GAQL form, with its resource, `metrics` or `segments` in front.
 
-Metrics, each prefixed `metrics.`: `cost_micros, impressions, clicks, ctr, average_cpc, conversions, conversions_value, cost_per_conversion`.
+Metrics: `cost_micros, impressions, clicks, ctr, average_cpc, conversions, conversions_value, cost_per_conversion`.
 
 | From | Select with metrics |
 | --- | --- |
 | `customer` | Nothing else, for account totals |
-| `campaign` | `campaign.id, campaign.name, campaign.status`, or one of `segments.date, segments.device, segments.ad_network_type, segments.day_of_week, segments.hour` |
-| `age_range_view` | `ad_group_criterion.age_range.type` |
-| `gender_view` | `ad_group_criterion.gender.type` |
-| `geographic_view` | `geographic_view.country_criterion_id`, `segments.geo_target_region` or `segments.geo_target_city` |
-| `ad_group` | `ad_group.id, ad_group.name` |
-| `ad_group_ad` | `ad_group_ad.ad.id, ad_group_ad.ad.name, ad_group_ad.ad.type` |
+| `campaign` | `id, name, status`, or one of the segments `date, device, ad_network_type, day_of_week, hour` |
+| `age_range_view`, `gender_view` | The `type` of `age_range` or `gender` on `ad_group_criterion` |
+| `geographic_view` | `country_criterion_id`, or the segment `geo_target_region` or `geo_target_city` |
+| `ad_group` | `id, name` |
+| `ad_group_ad` | The `id, name, type` of its `ad` |
 
 - `cost_micros, average_cpc, average_cpm, cost_per_conversion` are micros: divide by 1,000,000. `conversions_value` isn't. `ctr` is a fraction: multiply by 100. ROAS is value ÷ cost.
 - Rows repeat per campaign or ad group: sum, then recompute ratios.
 - No dependable reach or frequency. Age and gender can't be crossed.
-- Query `segments.conversion_action_name` from `campaign` with conversions and value only, never cost, clicks or impressions.
-- Resolve places with `geo_target_constant.id, geo_target_constant.name` from `geo_target_constant`.
+- Query the segment `conversion_action_name` from `campaign` with conversions and value only, never cost, clicks or impressions.
+- Resolve places with the `id` and `name` of `geo_target_constant`.
 - Performance Max has no ad groups and little demographic data: skip and say so. Show `UNDETERMINED` as Unknown.
 
 ## Snapchat

@@ -3,29 +3,18 @@
 ## Before creating
 
 - Check the campaign name is free. A duplicate fails only after the budget is created.
-- Query campaigns `WHERE campaign.missing_eu_political_advertising_declaration = true`; they can block changes account-wide. Ask before declaring each with `google_ads_update_campaign` (only `campaign_id` and `contains_eu_political_advertising`).
+- Query campaigns whose `missing_eu_political_advertising_declaration` is true; they can block changes account-wide. Ask before declaring each with `google_ads_update_campaign` (only `campaign_id` and `contains_eu_political_advertising`).
 
 Ids are the last part of a resource name: `customers/123/campaigns/456` is 456; `customers/123/adGroupAds/789~1011` is ad group 789, ad 1011.
 
 ## Search: `google_ads_create_full_campaign`
 
-```json
-{
-  "budget": { "name": "", "amount_micros": 80000000, "delivery_method": "STANDARD" },
-  "campaign": {
-    "name": "", "advertising_channel_type": "SEARCH", "status": "PAUSED",
-    "bidding_strategy": "MANUAL_CPC", "start_date": "YYYY-MM-DD",
-    "network_settings": { "target_google_search": true, "target_search_network": true, "target_content_network": false },
-    "contains_eu_political_advertising": "DOES_NOT_CONTAIN_EU_POLITICAL_ADVERTISING"
-  },
-  "ad_groups": [{
-    "name": "", "type": "SEARCH_STANDARD", "cpc_bid_micros": 1500000,
-    "ads": [{ "headlines": [], "descriptions": [], "final_urls": [], "path1": "", "path2": "" }],
-    "keywords": [{ "text": "", "match_type": "EXACT" }]
-  }],
-  "targeting": { "location_ids": ["2784"], "language_ids": ["1000"] }
-}
-```
+Four parts:
+
+- `budget`: `name`, `amount_micros`, `delivery_method` `STANDARD`
+- `campaign`: `name`, `advertising_channel_type` `SEARCH`, `status` `PAUSED`, `bidding_strategy`, `start_date`, `contains_eu_political_advertising`, and `network_settings` with `target_google_search` true, `target_search_network` true and `target_content_network` false
+- `ad_groups`, a list: `name`, `type` `SEARCH_STANDARD`, `cpc_bid_micros`, `ads` (a list of objects with `headlines`, `descriptions`, `final_urls`, `path1`, `path2`) and `keywords` (a list of objects with `text` and `match_type`)
+- `targeting`: `location_ids` and `language_ids`, lists of strings such as `["2784"]`
 
 `target_cpa_micros` and `target_roas` go inside `campaign`. `cpc_bid_micros` is for `MANUAL_CPC` only. `target_search_network` is search partners. Keep `target_content_network` false.
 
@@ -60,7 +49,7 @@ Pass `budget` (`name`, daily `amount_micros`), `campaign` (`name`, `status`, `bi
 
 ## Verify
 
-Query `campaign`, `ad_group`, `ad_group_ad` (with `ad_group_ad.policy_summary.approval_status`), `ad_group_criterion` and `campaign_criterion` by `campaign.id`; counts must match the plan. If the campaign isn't `PAUSED`, pause it at once and tell the user. Without locations it targets everywhere: never activate before confirming them.
+Query `campaign`, `ad_group`, `ad_group_ad` (with the `approval_status` in its `policy_summary`), `ad_group_criterion` and `campaign_criterion`, filtered by campaign id; counts must match the plan. If the campaign isn't `PAUSED`, pause it at once and tell the user. Without locations it targets everywhere: never activate before confirming them.
 
 ## Partial builds
 
